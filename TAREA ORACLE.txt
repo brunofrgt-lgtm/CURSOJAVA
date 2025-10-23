@@ -1,0 +1,34 @@
+CREATE TABLE CLIENTE(
+ID_CLIENTE NUMBER PRIMARY KEY,
+NOMBRE VARCHAR(80) NOT NULL,
+APP VARCHAR(80) NOT NULL,
+CONTACTO INT 
+);
+
+CREATE TABLE PEDIDOS(
+ID_PEDIDO NUMBER PRIMARY KEY,
+ID_CLIENTE NUMBER NOT NULL,
+FOREIGN KEY (ID_CLIENTE) REFERENCES CLIENTE(ID_CLIENTE),
+FACTURA INT 
+);
+
+INSERT INTO CLIENTE VALUES (1,'MARCO', 'LAMBERT', 456443552);
+INSERT INTO CLIENTE VALUES (2,'LYDIA', 'RODERIC', 445332221);
+INSERT INTO CLIENTE VALUES (3,'EBBE', 'THERESE', 488982635);
+INSERT INTO CLIENTE VALUES (4,'SOFIE', 'MARIONA', 412436773);
+INSERT INTO PEDIDOS VALUES (234,4,160);
+INSERT INTO PEDIDOS VALUES (235,2,48);
+INSERT INTO PEDIDOS VALUES (236,3,64);
+INSERT INTO PEDIDOS VALUES (237,4,92);
+
+SELECT c.nombre, c.app, p.id_pedido FROM cliente c
+INNER JOIN pedidos p ON p.id_cliente = c.id_cliente ORDER BY c.nombre, c.app, p.id_pedido;
+
+SELECT  c.nombre, c.app, p.id_pedido FROM cliente c
+LEFT JOIN pedidos p ON p.id_cliente = c.id_cliente ORDER BY c.nombre, c.app, p.id_pedido;
+
+SELECT   p.id_pedido, c.nombre, c.app  FROM cliente c
+RIGHT JOIN pedidos p ON p.id_cliente = c.id_cliente ORDER BY p.id_pedido;
+
+SELECT c.nombre, c.app, c.id_cliente, p.id_pedido, p.factura
+FROM cliente c FULL JOIN pedidos p ON p.id_cliente = c.id_cliente ORDER BY c.nombre, c.app;
